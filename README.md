@@ -17,3 +17,23 @@ Poi, per proteggere le rotte così che tutte le richieste vengano autenticate, s
 
 Poi, si può procedere a creare metodi per l'[Auth](/app/Http/Controllers/AuthController.php):
 ![alt text](/screenshot/image-2.png) 
+
+
+Per fare in modo di accettare richieste, servirà il metodo **CORS** (Cross-Origin Resource Sharing).
+Nel file [apposito](/config/cors.php), verrano inseriti delle "regole":
+![alt text](/screenshot/image-3.png)
+
+- Primo, dice quali **Rotte** devono aver applicato il metodo CORS:
+![alt text](/screenshot/image-4.png)
+
+- Se una rotta non è fra quelle elecante, non si aggiungeranno gli header CORS alla risposta di quella rotta:
+![alt text](/screenshot/image-5.png)
+
+- Specificare quali porte, sono autorizzate a fare richiesta:
+![alt text](image-6.png)
+
+- Indicare quali header può includere il frontend nella richiesta e specificare quali header la risposta del server può esporre al browser:
+![alt text](image-7.png)
+
+- Impostare per quanti secondi il browser può memorizzare la risposta preflight del CORS:
+![alt text](image-8.png)
