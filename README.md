@@ -30,10 +30,10 @@ Nel file [apposito](/config/cors.php), verrano inseriti delle "regole":
 ![alt text](/screenshot/image-5.png)
 
 - Specificare quali porte, sono autorizzate a fare richiesta:
-![alt text](image-6.png)
+![alt text](/screenshot/image-6.png)
 
 - Indicare quali header può includere il frontend nella richiesta e specificare quali header la risposta del server può esporre al browser:
-![alt text](image-7.png)
+![alt text](/screenshot/image-7.png)
 
 - Impostare per quanti secondi il browser può memorizzare la risposta preflight del CORS:
-![alt text](image-8.png)
+![alt text](/screenshot/image-8.png)
