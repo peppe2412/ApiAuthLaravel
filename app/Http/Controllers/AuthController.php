@@ -20,7 +20,7 @@ class AuthController extends Controller
             'name.unique' => 'Nome già in uso',
             'email.required' => 'Campi vuoti',
             'email.unique' => 'Email già in uso',
-            'password' => 'Campi vuoti'
+            'password.required' => 'Campi vuoti'
         ]);
 
         $user = User::create([
@@ -45,6 +45,9 @@ class AuthController extends Controller
         $request->validate([
             'email' => 'required|email',
             'password' => 'required|string'
+        ], [
+            'email.required' => 'Campi vuoti',
+            'password.required' => 'Campi vuoti'
         ]);
 
         $credentials = $request->only('email', 'password');
@@ -53,7 +56,7 @@ class AuthController extends Controller
 
             return response()->json([
                 'message' => 'Credenziali non valide'
-            ]);
+            ], 401);
         }
 
         $user = Auth::user();
@@ -82,9 +85,9 @@ class AuthController extends Controller
     }
 
     // Recuperare dati dell'utente autenticato
-    public function user(Request $request) {
+    public function user(Request $request)
+    {
 
         return response()->json($request->user());
-
     }
 }
